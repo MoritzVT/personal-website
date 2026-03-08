@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moritz van Tilburg | Portfolio</title>
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --surface: #fffaf2;
+      --text: #1f1d1a;
+      --muted: #5f5b54;
+      --accent: #c14b2f;
+      --accent-2: #1f6f78;
+      --border: #dfd7ca;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, #f2d7b6 0%, transparent 35%),
+        radial-gradient(circle at 90% 20%, #cde8e8 0%, transparent 30%),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1000px, 92vw);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 64px 0 32px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      line-height: 1.1;
+      letter-spacing: 0.4px;
+    }
+
+    .subtitle {
+      margin: 14px 0 0;
+      color: var(--muted);
+      max-width: 60ch;
+      font-size: 1.08rem;
+    }
+
+    .actions {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #fff;
+      transition: 0.2s transform ease, 0.2s background ease;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: #fff8ec;
+    }
+
+    section {
+      margin: 34px 0;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      padding: 16px 0 40px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 24px;
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="hero">
+        <h1>Hi, I'm Moritz.<br />I build products for the web.</h1>
+        <p class="subtitle">
+          This is your portfolio starter page. Add your projects, skills, and links so people can quickly see your work and contact you.
+        </p>
+        <p class="subtitle">Currently open to freelance and full-time opportunities.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="mailto:you@example.com">Contact Me</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="projects">
+      <h2>Featured Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Project One</h3>
+          <p>Describe the problem, what you built, and the impact.</p>
+        </article>
+        <article class="card">
+          <h3>Project Two</h3>
+          <p>Highlight your role, stack, and outcomes in one paragraph.</p>
+        </article>
+        <article class="card">
+          <h3>Project Three</h3>
+          <p>Include links to a live demo and source code when available.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <div class="card">
+        <p>
+          I enjoy designing and building useful digital experiences. Replace this text with a short bio, your specialties, and what kind of opportunities you are looking for.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Moritz van Tilburg
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
