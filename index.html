@@ -1,191 +1,255 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moritz van Tilburg | Portfolio</title>
-  <style>
-    :root {
-      --bg: #f6f2eb;
-      --surface: #fffaf2;
-      --text: #1f1d1a;
-      --muted: #5f5b54;
-      --accent: #c14b2f;
-      --accent-2: #1f6f78;
-      --border: #dfd7ca;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: "Avenir Next", "Segoe UI", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 10% 10%, #f2d7b6 0%, transparent 35%),
-        radial-gradient(circle at 90% 20%, #cde8e8 0%, transparent 30%),
-        var(--bg);
-      line-height: 1.6;
-    }
-
-    .container {
-      width: min(1000px, 92vw);
-      margin: 0 auto;
-    }
-
-    header {
-      padding: 64px 0 32px;
-    }
-
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.08);
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 6vw, 3.5rem);
-      line-height: 1.1;
-      letter-spacing: 0.4px;
-    }
-
-    .subtitle {
-      margin: 14px 0 0;
-      color: var(--muted);
-      max-width: 60ch;
-      font-size: 1.08rem;
-    }
-
-    .actions {
-      margin-top: 22px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      text-decoration: none;
-      padding: 10px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: #fff;
-      transition: 0.2s transform ease, 0.2s background ease;
-      font-weight: 600;
-      display: inline-block;
-    }
-
-    .btn.primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      background: #fff8ec;
-    }
-
-    section {
-      margin: 34px 0;
-    }
-
-    h2 {
-      margin: 0 0 10px;
-      font-size: 1.35rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    footer {
-      padding: 16px 0 40px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    @media (max-width: 640px) {
-      .hero {
-        padding: 24px;
-        border-radius: 16px;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected projects by Moritz van Tilburg.">
+  <title>Moritz van Tilburg | Projects</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="filter.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="hero">
-        <h1>Hi, I'm Moritz.<br />I build products for the web.</h1>
-        <p class="subtitle">
-          This is your portfolio starter page. Add your projects, skills, and links so people can quickly see your work and contact you.
-        </p>
-        <p class="subtitle">Currently open to freelance and full-time opportunities.</p>
-        <div class="actions">
-          <a class="btn primary" href="#projects">View Projects</a>
-          <a class="btn" href="mailto:you@example.com">Contact Me</a>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#projects" aria-label="Moritz van Tilburg, home">
+      <img src="assets/ratfish-logo.svg" alt="" width="845" height="310">
+    </a>
+    <div class="project-filter" id="project-filter" data-selection="none" data-preview="none" hidden>
+      <span class="filter-label filter-label-film" aria-hidden="true">FILM</span>
+      <button class="filter-knob" id="filter-knob" type="button" role="slider" aria-label="Project category" aria-orientation="horizontal" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0" aria-valuetext="All projects" aria-describedby="filter-help">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"></circle></svg>
+      </button>
+      <span class="filter-drag-dot" aria-hidden="true"></span>
+      <span class="filter-label filter-label-swe" aria-hidden="true">SWE</span>
+      <span class="visually-hidden" id="filter-help">Hold until the blue circle fills, then drag left for FILM or right for SWE. Tap to clear. Use Left and Right arrow keys to select, or Enter and Space to clear.</span>
+      <span class="visually-hidden" id="filter-status" role="status" aria-live="polite"></span>
+    </div>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#projects" aria-current="page">Projects</a>
+      <a href="#extra">Extra</a>
+      <a href="#cv">CV</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <h1 class="visually-hidden" id="project-list-title">Selected projects</h1>
+    <div class="page-status" id="projects-status" hidden>
+      <p class="construction-sign">Under Construction</p>
+    </div>
+    <div class="project-list" id="project-list"></div>
+    <section class="text-page project-detail" id="project-detail" aria-labelledby="project-title" hidden>
+      <div class="page-status" id="project-status" hidden>
+        <p class="construction-sign">Under Construction</p>
+      </div>
+      <a class="project-back" id="project-back" href="#projects">Back to Projects</a>
+      <div class="project-detail-visual" id="project-detail-visual" aria-hidden="true"></div>
+      <div class="lifesplit-screenshots" id="lifesplit-screenshots" role="group" aria-label="LifeSplit screenshots" hidden>
+        <img src="assets/lifesplit/01-game-select.png" width="721" height="1560" loading="lazy" alt="LifeSplit game selector with Errands selected.">
+        <img src="assets/lifesplit/02-live-timer.png" width="721" height="1560" loading="lazy" alt="Live Errands timer showing split times and time differences.">
+        <img src="assets/lifesplit/03-live-activity.png" width="721" height="1560" loading="lazy" alt="Morning Routine timer in an iPhone lock screen Live Activity.">
+        <img src="assets/lifesplit/04-run-history.png" width="721" height="1560" loading="lazy" alt="Run history with saved split times and MP4 export options.">
+        <img src="assets/lifesplit/05-delete-game.png" width="721" height="1560" loading="lazy" alt="Confirmation dialog for deleting a game and its run history.">
+      </div>
+      <div class="docubase-demos" id="docubase-demos" role="group" aria-label="Docubase demos" hidden>
+        <img src="assets/docubase/DB2.gif" width="1008" height="633" loading="lazy" alt="Docubase demonstrates analysis modes and cost estimates.">
+        <img src="assets/docubase/DB1.gif" width="1008" height="633" loading="lazy" alt="A walkthrough of the Docubase project interface.">
+        <img src="assets/docubase/DB3.gif" width="1008" height="633" loading="lazy" alt="A recorded demo of Docubase in use.">
+      </div>
+      <div class="film-stills" id="the-grandest-tour-stills" role="group" aria-label="Stills from The Grandest Tour" hidden>
+        <img src="assets/the-grandest-tour/01-table.jpg" width="1792" height="1008" loading="lazy" alt="A cyclist covers his face with his hands at a restaurant table.">
+        <img src="assets/the-grandest-tour/02-snowy-pass.jpg" width="1792" height="1008" loading="lazy" alt="Cyclists climb a wet mountain road lined with snow.">
+        <img src="assets/the-grandest-tour/03-interview.jpg" width="1792" height="1008" loading="lazy" alt="A rider in a Glorious Glacier Ride jersey gives an interview in a city square.">
+        <img src="assets/the-grandest-tour/04-alpine-road.jpg" width="1792" height="1008" loading="lazy" alt="Three riders pause by the side of a road in a sunny alpine valley.">
+        <img src="assets/the-grandest-tour/05-glacial-extent.jpg" width="1792" height="1008" loading="lazy" alt="A graphic traces the extent of glaciers around the Matterhorn in 1930.">
+        <img src="assets/the-grandest-tour/06-stage-eight.jpg" width="1792" height="1008" loading="lazy" alt="A stage 8 elevation graphic shows the climb from Visp to Moiry Glacier on a 118-kilometer stage with 3,050 meters of climbing.">
+        <img src="assets/the-grandest-tour/07-glacier.jpg" width="1792" height="1008" loading="lazy" alt="Protective sheets cover ice in front of a glacier and its lake.">
+        <img src="assets/the-grandest-tour/08-reservoir.jpg" width="1792" height="1008" loading="lazy" alt="Three bicycles rest against a guardrail beside a turquoise alpine reservoir.">
+      </div>
+      <div class="film-stills" id="day-271-stills" role="group" aria-label="Stills from Day 271" hidden>
+        <img src="assets/day-271/01-town.jpg" width="1080" height="597" loading="lazy" alt="A town below rolling hills under a dark blue sky.">
+        <img src="assets/day-271/02-morning-show.jpg" width="1080" height="601" loading="lazy" alt="Tom checks his phone at the mixing console at 8:20 AM.">
+        <img src="assets/day-271/03-radio-studio.jpg" width="1080" height="603" loading="lazy" alt="Zee sleeps on a dog bed below a KJUG banner.">
+        <img src="assets/day-271/04-kayak.jpg" width="1080" height="603" loading="lazy" alt="Zee wears a life jacket in a red kayak on a foggy bay.">
+        <img src="assets/day-271/05-silhouette.jpg" width="1080" height="603" loading="lazy" alt="A dog's silhouette is out of focus against a bright window.">
+        <img src="assets/day-271/06-broadcast.jpg" width="1080" height="600" loading="lazy" alt="Tom speaks into a microphone in the radio studio.">
+        <img src="assets/day-271/07-zee.jpg" width="1080" height="604" loading="lazy" alt="A close-up of Zee's face.">
+        <img src="assets/day-271/08-interview.jpg" width="1080" height="605" loading="lazy" alt="Tom gestures during an interview on a patio beside pink flowers.">
+      </div>
+      <div class="project-detail-copy">
+        <h1 id="project-title"></h1>
+        <p id="project-subtitle"></p>
+        <div class="bag-writeup" id="bag-writeup" hidden>
+          <p>Bag is a fun summit tracker that uses live GPS to truly verify each summit.</p>
+          <p>At the top of a peak, just hold a button to "bag" it.</p>
+          <p>Receive badges for summits and special badges for summit collections (IE Washington Volcanoes), which can be displayed on your profile. Share this with your friends, and see what peaks they are bagging.</p>
+        </div>
+        <div class="software-writeup" id="lifesplit-writeup" hidden>
+          <p>A helper app for real life speedrunning. Game creation, live timers, widgets, split times, and timer recording exports.</p>
+        </div>
+        <div class="software-writeup" id="docubase-writeup" hidden>
+          <p>Docubase helps documentary editors understand and search large collections of footage. Original video stays on the editor's drives. The app builds a local catalog, transcribes speech on-device with Apple Speech, analyzes selected low-resolution frames and transcripts with Gemini, and creates a grounded semantic search index.</p>
+          <h2>Current capabilities</h2>
+          <ul>
+            <li>Project creation and editing</li>
+            <li>In-place MOV, MP4, M4V, and ProRes cataloging</li>
+            <li>Local Apple Speech transcription with timestamps</li>
+            <li>Evidence-backed clip descriptions, tags, and visual moments</li>
+            <li>Option to do either batch or fast Gemini analysis with cost estimates and progress</li>
+            <li>Semantic search across visual and spoken evidence</li>
+          </ul>
+          <h2>Stack</h2>
+          <p>React and TypeScript power the interface, Rust owns local persistence and Tauri commands, Swift/AVFoundation handles media, and Firebase hosts authentication, portable metadata, protected thumbnails, Cloud Functions, and vector search.</p>
+        </div>
+        <div class="film-writeup" id="the-grandest-tour-writeup" hidden>
+          <p class="film-lead">Six strangers believe that cycling across the Alps can help save a disappearing world.</p>
+          <p>The high-altitude passes of the Alps are usually reserved for elite spectacles like the Tour de France and Giro d&rsquo;Italia. The Grandest Tour tells a fundamentally different story: an unscripted, cin&eacute;ma v&eacute;rit&eacute; documentary following six amateur cyclists attempting a grueling 1,600-kilometer journey from Munich to Monaco. Across 14 stages and more than 35,000 meters of climbing, they ride to raise awareness for rapidly disappearing glaciers. But beneath their shared mission lie very different ideas about what it means to make a difference.</p>
+          <p>As the physical demands of the expedition take their toll, initial camaraderie gives way to ideological friction. With no prize money or podiums, the tour becomes a psychological canvas: six distinct responses to an overwhelming crisis collide, from bold public action and radical personal accountability to systemic pragmatism, the search for balance, generational guilt, and the peculiar vulnerability of a last-minute Belgian former politician with an almost absurd secret of his own.</p>
+          <p>Moving beyond apocalyptic warnings and traditional sports triumph, The Grandest Tour explores the quieter, more complicated reality of modern climate fatigue: the tension between personal responsibility, collective action, guilt and the desire to live without being paralyzed by judgment. Against glaciers visibly retreating in a changing climate and mountains indifferent to human ambition, the riders confront the limits of their individual efforts and the uncertainty of what meaningful progress looks like.</p>
+          <section class="film-role" aria-labelledby="grandest-tour-role">
+            <h2 id="grandest-tour-role">My Role</h2>
+            <p class="film-role-subtitle">Editor, Co-Producer</p>
+            <p>As the sole editor and co-producer of <em>The Grandest Tour</em>, I experienced the entire expedition from the editing room, distilling more than 1.5 terabytes of unscripted footage into a 90-minute feature. In documentary filmmaking, the edit is where the story is discovered. Working alongside the director at every stage, I helped shape the film&rsquo;s narrative architecture and developed several of its defining story beats, balancing six complex, intertwining character arcs without flattening them. Beyond the cut, I handled the full spectrum of post-production&mdash;color grading, sound design, graphics, and motion design.</p>
+            <p>As an avid mountaineer and skier, as well as a person who will be alive for several more decades, climate change has been incredibly important to me. Spending time in high alpine environments makes the shift impossible to treat as an abstract headline, a theme ever-present in The Grandest Tour.</p>
+          </section>
+        </div>
+        <div class="film-writeup" id="day-271-writeup" hidden>
+          <p>Tom is a guarded radio DJ who, for six years, has routinely hosted a pet adoption segment on his morning show while actively disliking "pet culture."</p>
+          <p>Zee is an eight-year-old pitbull mix who has spent 270 days waiting in a high-volume shelter kennel after being surrendered by his family.</p>
+          <p>When Tom unexpectedly drops his guard during a broadcast, an unlikely connection dismantles both of their identities as they attempt to adapt to one another.</p>
+          <section class="film-role" aria-labelledby="day-271-role">
+            <h2 id="day-271-role">My Role</h2>
+            <p class="film-role-subtitle">Editor, Co-Producer</p>
+            <p>I was the sole editor and co-producer of <em>Day 271</em>, a project that began as a fundraising video for Woods Humane Society&rsquo;s annual gala, helping the event raise $270,000, before being adapted into a standalone short film. What made the project uniquely compelling to me was building two fundamentally different films from the same footage. The gala version was shaped to energize and sell to a room, while the short-film adaptation saw a complete tonal shift as a more poignant, serious story took over. Handling the entire post-production pipeline myself (the edit, color grading, sound design, graphics) allowed me to reshape the film&rsquo;s emotional weight from the ground up.</p>
+          </section>
         </div>
       </div>
-    </header>
-
-    <section id="projects">
-      <h2>Featured Projects</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Project One</h3>
-          <p>Describe the problem, what you built, and the impact.</p>
-        </article>
-        <article class="card">
-          <h3>Project Two</h3>
-          <p>Highlight your role, stack, and outcomes in one paragraph.</p>
-        </article>
-        <article class="card">
-          <h3>Project Three</h3>
-          <p>Include links to a live demo and source code when available.</p>
-        </article>
-      </div>
+      <div class="project-video" id="project-video" hidden></div>
     </section>
-
-    <section id="about">
-      <h2>About</h2>
-      <div class="card">
-        <p>
-          I enjoy designing and building useful digital experiences. Replace this text with a short bio, your specialties, and what kind of opportunities you are looking for.
-        </p>
+    <section class="text-page cv-page" id="cv" hidden>
+      <div class="cv-toolbar">
+        <a href="assets/documents/vanTilburgMoritz.pdf" download="Moritz-van-Tilburg-CV.pdf">Download CV (PDF)</a>
       </div>
+      <article class="resume" aria-label="Curriculum vitae">
+        <header class="resume-header">
+          <h1>Moritz van Tilburg</h1>
+          <div class="resume-contact-row">
+            <span>Seattle, Washington</span>
+            <a href="mailto:moritt@cs.washington.edu">moritt@cs.washington.edu</a>
+            <a href="tel:+12064458721">206 445 8721</a>
+          </div>
+          <div class="resume-contact-row">
+            <a href="https://www.linkedin.com/in/moritz-van-tilburg-0449683a8/">LinkedIn: Moritz van Tilburg</a>
+            <a href="https://github.com/MoritzVT">GitHub: MoritzVT</a>
+          </div>
+        </header>
+
+        <section class="resume-section" aria-labelledby="cv-education">
+          <h2 id="cv-education">Education</h2>
+          <div class="resume-entry">
+            <div class="resume-entry-header resume-education-header">
+              <h3>University of Washington &ndash; Paul G. Allen School of Computer Science &amp; Engineering</h3>
+              <p class="resume-date">Expected Graduation: June 2028</p>
+            </div>
+            <ul>
+              <li>Bachelor of Science in Computer Science; GPA: 3.83</li>
+              <li>Relevant Coursework: Data Structures &amp; Algorithms, Software Design &amp; Implementation, The Hardware&ndash;Software Interface, Discrete Math, Probability, Linear Algebra, Machine Learning</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="resume-section" aria-labelledby="cv-projects">
+          <h2 id="cv-projects">Technical Projects</h2>
+          <div class="resume-entry">
+            <div class="resume-entry-header">
+              <h3>Docubase<span class="resume-role">, <em>Product Manager, Designer, Developer</em></span></h3>
+              <p class="resume-date">July 2026 &ndash; Present</p>
+            </div>
+            <ul>
+              <li>Identified an inefficiency in documentary film editing and designed and built a local-first macOS application that catalogs 1.8 TB of documentary footage, extracting audio and representative frames locally so original video is never uploaded.</li>
+              <li>Used the application on professional documentary projects to turn hundreds of hours of footage into a browsable clip-level index and quickly locate relevant dialogue and visual moments.</li>
+              <li>Developed pipeline using AVFoundation, Firebase, Deepgram, and Gemini API to generate timestamped transcripts, visual analysis, tags, and concise clip summaries.</li>
+            </ul>
+          </div>
+          <div class="resume-entry">
+            <div class="resume-entry-header">
+              <h3>Bag<span class="resume-role">, <em>Independent Developer</em></span></h3>
+              <p class="resume-date">2025 &ndash; Present</p>
+            </div>
+            <ul>
+              <li>Currently building a fun peakbagging app that uses live GPS data to verify summits.</li>
+              <li>Built dynamic mountain silhouette generator that finds the most aesthetic, recognizable face of any mountain.</li>
+            </ul>
+          </div>
+          <div class="resume-entry">
+            <div class="resume-entry-header">
+              <h3>Data Structures &amp; Parallel Algorithms<span class="resume-role">, <em>Java Coursework</em></span></h3>
+              <p class="resume-date">2025 &ndash; 2026</p>
+            </div>
+            <ul>
+              <li>Parallelized dot product, matrix multiplication, and generic filtering algorithms with Java&rsquo;s Fork/Join framework and configurable sequential cutoffs.</li>
+              <li>Implemented minimum-spanning-tree clustering, directed-graph cycle detection, breadth-first search, and a generic word-search solver backed by a custom separate-chaining hash table.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="resume-section resume-experience" aria-labelledby="cv-experience">
+          <h2 id="cv-experience">Experience &amp; Leadership</h2>
+          <div class="resume-entry">
+            <div class="resume-entry-header">
+              <h3>Documentary Producer &amp; Editor<span class="resume-role">, <em>Independent / Cycling4Climate</em></span></h3>
+              <p class="resume-date">March 2026 &ndash; Present</p>
+            </div>
+            <ul>
+              <li>Producing and editing &quot;<em>Glorious Glacier Ride</em>&quot;, a feature-length documentary made with an international cycling nonprofit and intended for film-festival distribution. Performed field research at Washington Glaciers, documenting their melt.</li>
+              <li>Produced and edited &quot;<em>Day 271</em>&quot; from May to July 2026 for Woods Humane Society&rsquo;s fundraising gala, which helped raise $270,000. Working on extended cut for festival distribution.</li>
+            </ul>
+          </div>
+          <div class="resume-entry">
+            <div class="resume-entry-header">
+              <h3>Video Producer, Filmmaking<span class="resume-role">, <em>Director, Editor, Producer (Volunteer)</em></span></h3>
+              <p class="resume-date">2023 &ndash; 2026</p>
+            </div>
+            <ul>
+              <li>Produced 20+ videos for international climate nonprofits, collaborating remotely with stakeholders and delivering work to client specifications and deadlines.</li>
+              <li>Directed films recognized with a NATAS Student Production Award and a NFFTY screening; later judged local filmmaking competitions; Coordinated teams through film productions.</li>
+            </ul>
+          </div>
+          <div class="resume-entry">
+            <div class="resume-entry-header">
+              <h3>Oranjeschool<span class="resume-role">, <em>Librarian</em></span></h3>
+              <p class="resume-date">2023 - 2025</p>
+            </div>
+            <ul>
+              <li>Independently managed a 1,500+ volume library, maintaining organization and inventory systems.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="resume-section resume-skills" aria-labelledby="cv-skills">
+          <h2 id="cv-skills">Skills</h2>
+          <p><strong>Programming Languages:</strong> Java, Python, JavaScript, Swift, HTML, CSS, C</p>
+          <p><strong>Frameworks &amp; Tools:</strong> React, Firebase, SwiftUI, Git, Xcode, Adobe Creative Suite, AI Coding</p>
+          <p><strong>Interests:</strong> Skiing, Technical Mountaineering, Filmmaking, Design, Creative Projects</p>
+        </section>
+      </article>
     </section>
-
-    <footer>
-      © <span id="year"></span> Moritz van Tilburg
-    </footer>
-  </div>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+    <section class="text-page" id="about" hidden>
+      <div class="page-status">
+        <p class="construction-sign">Under Construction</p>
+      </div>
+      <h1>About</h1>
+      <h2>Moritz van Tilburg</h2>
+      <img class="about-portrait" src="assets/about-portrait.jpg" width="900" height="1200" loading="lazy" alt="Moritz holding a burger in a restaurant booth.">
+      <p>A selection of projects, experiments, and things in progress.</p>
+      <section class="contact-section" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <a href="mailto:moritt@cs.washington.edu">moritt@cs.washington.edu</a>
+      </section>
+    </section>
+  </main>
 </body>
 </html>
