@@ -72,9 +72,10 @@ function setup({ reducedMotion = false } = {}) {
   let clock = 0;
   let frameId = 0;
   const frames = new Map();
+  const mobileLayout = Object.assign(new Element(), { matches: false });
   const window = Object.assign(new Element(), {
     innerWidth: 1200, scrollTo() {},
-    matchMedia: () => Object.assign(new Element(), { matches: reducedMotion }),
+    matchMedia: query => query === '(max-width: 767px)' ? mobileLayout : Object.assign(new Element(), { matches: reducedMotion }),
     requestAnimationFrame(callback) { frames.set(++frameId, callback); return frameId; },
     cancelAnimationFrame(id) { frames.delete(id); },
   });
@@ -105,6 +106,10 @@ function setup({ reducedMotion = false } = {}) {
       assert.equal(frames.size, 0, 'Animation should stop when settled');
     },
     cards: () => get('project-list').children,
+    setMobile(matches) {
+      mobileLayout.matches = matches;
+      mobileLayout.emit('change');
+    },
     dimmed: () => get('project-list').children.filter(card => card.classes.has('is-dimmed')),
     route(hash) { location.hash = hash; window.emit('hashchange'); },
     key(key) { return knob.emit('keydown', { key }); },
@@ -227,15 +232,31 @@ test('SWE selection survives navigation, including Extra', () => {
   assert.equal(app.control.dataset.selection, 'swe');
   assert.deepEqual(app.cards().map(card => card.href), ['#project/a-couple-of-circles', '#project/for-annet', '#project/fall-line']);
   assert.equal(app.dimmed().length, 2);
-  assert.equal(app.cards()[2].children[0].style.backgroundImage, 'url("assets/fall-line.png")');
+  assert.equal(app.cards()[2].children[0].style['--project-image'], 'url("assets/fall-line.png")');
   assert.ok(app.cards().every(card => card.tag === 'a' && card.href.startsWith('#project/')));
   const annet = app.cards().find(card => card.href === '#project/for-annet');
   assert.ok(annet);
-  assert.equal(annet.children[0].style.backgroundImage, 'url("assets/for-annet.jpg")');
+  assert.equal(annet.children[0].style['--project-image'], 'url("assets/for-annet.jpg")');
   app.route(annet.href);
   assert.equal(app.get('project-title').textContent, 'For Annet');
   assert.equal(app.get('project-subtitle').textContent, 'Letter to my Sister');
   assert.equal(app.get('project-back').href, '#extra');
+});
+
+test('mobile hides the filter and restores the desktop selection on resize', () => {
+  const app = setup();
+  app.key('ArrowRight');
+  assert.equal(app.dimmed().length, 5);
+  app.setMobile(true);
+  assert.equal(app.control.hidden, true);
+  assert.equal(app.dimmed().length, 0);
+  app.route('#extra');
+  assert.equal(app.control.hidden, true);
+  assert.equal(app.dimmed().length, 0);
+  app.setMobile(false);
+  assert.equal(app.control.hidden, false);
+  assert.equal(app.control.dataset.selection, 'swe');
+  assert.equal(app.dimmed().length, 2);
 });
 
 test('tap anywhere and dragging back to the center both clear', () => {

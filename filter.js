@@ -82,7 +82,7 @@ const projectFilter = (() => {
 
   function applyToCards() {
     for (const card of list.children) {
-      card.classList.toggle('is-dimmed', selection !== 'none' && card.dataset.tag !== selection);
+      card.classList.toggle('is-dimmed', !control.hidden && selection !== 'none' && card.dataset.tag !== selection);
     }
   }
 

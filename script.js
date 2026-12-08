@@ -29,6 +29,7 @@ const projectVideos = {
 const list = document.getElementById('project-list');
 const navigation = document.getElementById('navigation');
 const menu = document.querySelector('.menu-toggle');
+const mobileLayout = window.matchMedia('(max-width: 767px)');
 const headings = { projects: 'Selected projects', extra: 'Extra', cv: 'CV', about: 'About' };
 const bagWriteup = document.getElementById('bag-writeup');
 const lifeSplitWriteup = document.getElementById('lifesplit-writeup');
@@ -132,9 +133,9 @@ function renderPage() {
       const visual = document.createElement('span');
       visual.className = 'project-visual';
       visual.style.backgroundColor = project.color;
-      if (project.image) visual.style.backgroundImage = `url("${project.image}")`;
+      if (project.image) visual.style.setProperty('--project-image', `url("${project.image}")`);
       if (project.imagePosition) visual.style.backgroundPosition = project.imagePosition;
-      if (project.imageFit) visual.style.backgroundSize = project.imageFit;
+      if (project.imageFit) visual.style.setProperty('--project-image-fit', project.imageFit);
       visual.setAttribute('aria-hidden', 'true');
       const caption = document.createElement('div');
       caption.className = 'project-caption';
@@ -154,7 +155,7 @@ function renderPage() {
     if (link.hash === `#${parentPage}`) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  projectFilter.sync(showProjects);
+  projectFilter.sync(showProjects && !mobileLayout.matches);
   document.title = `Moritz van Tilburg | ${selected ? selected.title : page === 'projects' ? 'Projects' : headings[page]}`;
   closeMenu();
   window.scrollTo(0, 0);
@@ -176,7 +177,10 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-window.matchMedia('(max-width: 767px)').addEventListener('change', closeMenu);
+mobileLayout.addEventListener('change', () => {
+  closeMenu();
+  projectFilter.sync(!list.hidden && !mobileLayout.matches);
+});
 window.addEventListener('hashchange', () => {
   renderPage();
   document.getElementById('content').focus({ preventScroll: true });

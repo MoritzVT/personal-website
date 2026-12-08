@@ -56,7 +56,7 @@ main { margin: 0 var(--margin) 5vw; }
 main:focus { outline: none; }
 .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px; }
 .project { position: relative; display: block; aspect-ratio: 7 / 4; min-width: 0; overflow: hidden; background: white; }
-.project-visual { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background-size: cover; background-position: center bottom; transition: opacity 220ms ease, filter 240ms ease; }
+.project-visual { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background-image: var(--project-image, none); background-size: var(--project-image-fit, cover); background-position: center bottom; transition: opacity 220ms ease, filter 240ms ease; }
 .project-visual::after { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity 240ms ease; pointer-events: none; }
 .project.is-dimmed .project-visual { filter: grayscale(1); }
 .project.is-dimmed .project-visual::after { opacity: .7; }
@@ -154,7 +154,7 @@ main:focus { outline: none; }
   .lifesplit-screenshots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .docubase-demos { grid-template-columns: minmax(0, 1fr); }
   .site-header { min-height: 80px; padding: 20px var(--margin); row-gap: 14px; }
-  .site-header.has-project-filter { padding-bottom: 16px; }
+  .project-filter { display: none; }
   .brand img { width: 80px; }
   .menu-toggle { position: fixed; top: 18px; right: calc(var(--margin) - 10px); z-index: 12; display: flex; flex-direction: column; justify-content: space-between; width: 44px; height: 44px; background: white; border: 0; padding: 13px 10px; cursor: pointer; }
   .menu-toggle span { display: block; height: 1px; width: 24px; background: var(--ink); transition: transform 180ms ease, opacity 180ms ease; }
@@ -167,6 +167,11 @@ main:focus { outline: none; }
   body.menu-open { overflow: hidden; }
   .project-list { grid-template-columns: 1fr; }
   .project { aspect-ratio: auto; height: 50vh; }
+  .project-visual { background-size: cover; }
+  .project[href="#project/the-grandest-tour"],
+  .project[href="#project/docubase"] { aspect-ratio: 1; height: auto; }
+  .project[href="#project/the-grandest-tour"] .project-visual { background-image: url("assets/the-grandest-tour-mobile.png"); }
+  .project[href="#project/docubase"] .project-visual { background-image: url("assets/docubase-mobile.png"); }
   .project h2 { font-size: 34px; }
   .text-page { margin-top: 35px; }
   .resume-header h1 { font-size: 28px; }
