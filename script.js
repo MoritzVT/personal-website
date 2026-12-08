@@ -38,6 +38,7 @@ const docubaseWriteup = document.getElementById('docubase-writeup');
 const docubaseDemos = document.getElementById('docubase-demos');
 const videoContainer = document.getElementById('project-video');
 let activeProject;
+let previewedCard;
 const filmDetails = ['the-grandest-tour', 'day-271'].map(id => ({
   id,
   stills: document.getElementById(`${id}-stills`),
@@ -89,7 +90,13 @@ function renderProjectVideo(project, video) {
   }
 }
 
+function clearCardPreview() {
+  previewedCard?.classList.remove('is-previewed');
+  previewedCard = undefined;
+}
+
 function renderPage() {
+  clearCardPreview();
   // Keep previously shared small-projects links working after the rename.
   const hash = location.hash.slice(1) || 'projects';
   const requested = hash === 'small-projects' ? 'extra' : hash;
@@ -161,6 +168,14 @@ function renderPage() {
         caption.append(subtitle);
       }
       card.append(visual, caption);
+      card.addEventListener('click', event => {
+        if (!mobileLayout.matches || event.detail === 0 || event.metaKey ||
+            event.ctrlKey || event.shiftKey || event.altKey || previewedCard === card) return;
+        event.preventDefault();
+        clearCardPreview();
+        card.classList.add('is-previewed');
+        previewedCard = card;
+      });
       list.append(card);
     });
   }
@@ -192,6 +207,7 @@ document.addEventListener('keydown', event => {
 });
 mobileLayout.addEventListener('change', () => {
   closeMenu();
+  clearCardPreview();
   projectFilter.sync(!list.hidden && !mobileLayout.matches);
   const video = activeProject && projectVideos[activeProject.id];
   if (video?.drive) renderProjectVideo(activeProject, video);

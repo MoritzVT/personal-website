@@ -259,6 +259,25 @@ test('mobile hides the filter and restores the desktop selection on resize', () 
   assert.equal(app.dimmed().length, 2);
 });
 
+test('mobile cards preview on the first tap and follow the link on the second', () => {
+  const app = setup();
+  const [first, second] = app.cards();
+  assert.equal(first.emit('click', { detail: 1 }).defaultPrevented, undefined);
+  app.setMobile(true);
+  assert.equal(first.emit('click', { detail: 0 }).defaultPrevented, undefined);
+  assert.equal(first.emit('click', { detail: 1 }).defaultPrevented, true);
+  assert.ok(first.classes.has('is-previewed'));
+  assert.equal(first.emit('click', { detail: 2 }).defaultPrevented, undefined);
+  assert.equal(second.emit('click', { detail: 1 }).defaultPrevented, true);
+  assert.ok(!first.classes.has('is-previewed') && second.classes.has('is-previewed'));
+  app.setMobile(false);
+  assert.ok(!second.classes.has('is-previewed'));
+  app.setMobile(true);
+  second.emit('click', { detail: 1 });
+  app.route(second.href);
+  assert.ok(!second.classes.has('is-previewed'));
+});
+
 test('tap anywhere and dragging back to the center both clear', () => {
   const app = setup();
   app.key('ArrowRight');
