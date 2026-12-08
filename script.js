@@ -37,6 +37,7 @@ const lifeSplitScreenshots = document.getElementById('lifesplit-screenshots');
 const docubaseWriteup = document.getElementById('docubase-writeup');
 const docubaseDemos = document.getElementById('docubase-demos');
 const videoContainer = document.getElementById('project-video');
+let activeProject;
 const filmDetails = ['the-grandest-tour', 'day-271'].map(id => ({
   id,
   stills: document.getElementById(`${id}-stills`),
@@ -55,6 +56,17 @@ function renderProjectVideo(project, video) {
   videoContainer.replaceChildren();
   videoContainer.hidden = !video;
   if (!video) return;
+
+  if (video.drive && mobileLayout.matches) {
+    const playLink = document.createElement('a');
+    playLink.className = 'project-video-mobile-play';
+    playLink.href = `https://drive.google.com/file/d/${video.drive}/view`;
+    playLink.setAttribute('aria-label', `Play ${project.title} in Google Drive`);
+    if (project.image) playLink.style.setProperty('--video-poster', `url("${project.image}")`);
+    playLink.textContent = 'Play video';
+    videoContainer.append(playLink);
+    return;
+  }
 
   const frame = document.createElement('iframe');
   frame.title = video.playlist ? `${project.title} video playlist` : `${project.title} video`;
@@ -84,6 +96,7 @@ function renderPage() {
   const selected = requested.startsWith('project/')
     ? projects.find(project => project.id === requested.slice('project/'.length))
     : undefined;
+  activeProject = selected;
   const page = selected ? 'project' : Object.hasOwn(headings, requested) ? requested : 'projects';
   const parentPage = selected ? (selected.small ? 'extra' : 'projects') : page;
   const showProjects = page === 'projects' || page === 'extra';
@@ -180,6 +193,8 @@ document.addEventListener('keydown', event => {
 mobileLayout.addEventListener('change', () => {
   closeMenu();
   projectFilter.sync(!list.hidden && !mobileLayout.matches);
+  const video = activeProject && projectVideos[activeProject.id];
+  if (video?.drive) renderProjectVideo(activeProject, video);
 });
 window.addEventListener('hashchange', () => {
   renderPage();

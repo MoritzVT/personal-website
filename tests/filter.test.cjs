@@ -498,6 +498,22 @@ test('project videos load only on their routes and unload when leaving', () => {
   assert.equal(video.children.length, 0);
 });
 
+test('mobile Drive videos open directly, while desktop and YouTube stay embedded', () => {
+  const app = setup();
+  const video = app.get('project-video');
+  app.setMobile(true);
+  app.route('#project/the-grandest-tour');
+  assert.equal(video.children.length, 1);
+  assert.equal(video.children[0].tag, 'a');
+  assert.equal(video.children[0].href, 'https://drive.google.com/file/d/1puw7uMQ7t89dCl2i-EWqKXgHd6M1BTrc/view');
+  app.setMobile(false);
+  assert.equal(video.children[0].tag, 'iframe');
+  app.setMobile(true);
+  assert.equal(video.children[0].tag, 'a');
+  app.route('#project/fall-line');
+  assert.equal(video.children[0].tag, 'iframe');
+});
+
 test('Limbo and Frames swap positions, and the Projects sign stays on Projects', () => {
   const app = setup();
   const status = app.get('projects-status');

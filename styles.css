@@ -83,6 +83,24 @@ main:focus { outline: none; }
 .project-video { max-width: 960px; margin: clamp(24px, 4vw, 56px) auto 0; }
 .project-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #151515; }
 .project-video a { display: inline-block; margin-top: 10px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.project-video .project-video-mobile-play {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(#0007, #0009), var(--video-poster, none) center / cover #151515;
+  color: white;
+  text-decoration: none;
+}
+.project-video-mobile-play::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-block: 10px solid transparent;
+  border-left: 16px solid currentColor;
+}
 .bag-writeup { max-width: 680px; margin-top: 28px; }
 .software-writeup { max-width: 760px; margin-top: 28px; }
 .software-writeup h2 { margin: 28px 0 8px; }
