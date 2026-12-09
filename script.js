@@ -1,17 +1,17 @@
 // Placeholder colors sampled from the supplied reference image.
 const palette = { red: '#d05547', blue: '#5b7ebc', orange: '#dda750', green: '#bbd9ad' };
 const projects = [
-  { id: 'the-grandest-tour', title: 'The Grandest Tour', subtitle: 'A Feature Film', image: 'assets/the-grandest-tour.jpg', color: palette.orange, tag: 'film' },
-  { id: 'bag', title: 'Bag', subtitle: 'Fun Summit Tracker', image: 'assets/bag-glacier.jpg', imagePosition: 'center bottom', color: palette.red, tag: 'swe' },
-  { id: 'docubase', title: 'Docubase', subtitle: 'Documentary Footage Organizer', image: 'assets/docubase-updated.jpg', color: palette.blue, tag: 'swe' },
-  { id: 'day-271', title: 'Day 271', subtitle: 'A Short Film', image: 'assets/day-271.jpg', color: palette.green, tag: 'film' },
-  { id: 'lifesplit', title: 'LifeSplit', subtitle: 'Real Life Speedrunning', image: 'assets/lifesplit.jpg', color: palette.blue, tag: 'swe' },
-  { id: 'limbo', title: 'Limbo', subtitle: '60 Second Sci-Fi', image: 'assets/limbo.jpg', color: palette.green, tag: 'film' },
-  { id: 'last-cast', title: 'Last Cast', subtitle: '48 Hour Film Challenge', image: 'assets/last-cast.jpg', color: palette.orange, tag: 'film' },
-  { id: 'coma', title: 'Frames', subtitle: 'Contemporary Media Analysis', image: 'assets/frames.jpg', color: palette.red, tag: 'film' },
-  { id: 'a-couple-of-circles', title: 'A Couple of Circles', image: 'assets/a-couple-of-circles.jpg', color: palette.red, tag: 'film', small: true },
-  { id: 'for-annet', title: 'For Annet', subtitle: 'Letter to my Sister', image: 'assets/for-annet.jpg', color: palette.orange, tag: 'film', small: true },
-  { id: 'fall-line', title: 'Fall Line', subtitle: 'Dubhacks 2026', image: 'assets/fall-line.png', imageFit: 'contain', imagePosition: 'center', color: '#c8d5d3', tag: 'swe', small: true },
+  { id: 'the-grandest-tour', title: 'The Grandest Tour', subtitle: 'A Feature Film', image: 'assets/the-grandest-tour.webp', color: palette.orange, tag: 'film' },
+  { id: 'bag', title: 'Bag', subtitle: 'Fun Summit Tracker', image: 'assets/bag-glacier.webp', imagePosition: 'center bottom', color: palette.red, tag: 'swe' },
+  { id: 'docubase', title: 'Docubase', subtitle: 'Documentary Footage Organizer', image: 'assets/docubase-updated.webp', color: palette.blue, tag: 'swe' },
+  { id: 'day-271', title: 'Day 271', subtitle: 'A Short Film', image: 'assets/day-271.webp', color: palette.green, tag: 'film' },
+  { id: 'lifesplit', title: 'LifeSplit', subtitle: 'Real Life Speedrunning', image: 'assets/lifesplit.webp', color: palette.blue, tag: 'swe' },
+  { id: 'limbo', title: 'Limbo', subtitle: '60 Second Sci-Fi', image: 'assets/limbo.webp', color: palette.green, tag: 'film' },
+  { id: 'last-cast', title: 'Last Cast', subtitle: '48 Hour Film Challenge', image: 'assets/last-cast.webp', color: palette.orange, tag: 'film' },
+  { id: 'coma', title: 'Frames', subtitle: 'Contemporary Media Analysis', image: 'assets/frames.webp', color: palette.red, tag: 'film' },
+  { id: 'a-couple-of-circles', title: 'A Couple of Circles', image: 'assets/a-couple-of-circles.webp', color: palette.red, tag: 'film', small: true },
+  { id: 'for-annet', title: 'For Annet', subtitle: 'Letter to my Sister', image: 'assets/for-annet.webp', color: palette.orange, tag: 'film', small: true },
+  { id: 'fall-line', title: 'Fall Line', subtitle: 'Dubhacks 2026', image: 'assets/fall-line.webp', imageFit: 'contain', imagePosition: 'center', color: '#c8d5d3', tag: 'swe', small: true },
 ];
 
 const projectVideos = {

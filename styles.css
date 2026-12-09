@@ -192,8 +192,8 @@ main:focus { outline: none; }
   .project-visual { background-size: cover; }
   .project[href="#project/the-grandest-tour"],
   .project[href="#project/docubase"] { aspect-ratio: 1; height: auto; }
-  .project[href="#project/the-grandest-tour"] .project-visual { background-image: url("assets/the-grandest-tour-mobile.png"); }
-  .project[href="#project/docubase"] .project-visual { background-image: url("assets/docubase-mobile.png"); }
+  .project[href="#project/the-grandest-tour"] .project-visual { background-image: url("assets/the-grandest-tour-mobile.webp"); }
+  .project[href="#project/docubase"] .project-visual { background-image: url("assets/docubase-mobile.webp"); }
   .project h2 { font-size: 34px; }
   .text-page { margin-top: 35px; }
   .resume-header h1 { font-size: 28px; }

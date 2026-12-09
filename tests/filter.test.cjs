@@ -232,11 +232,11 @@ test('SWE selection survives navigation, including Extra', () => {
   assert.equal(app.control.dataset.selection, 'swe');
   assert.deepEqual(app.cards().map(card => card.href), ['#project/a-couple-of-circles', '#project/for-annet', '#project/fall-line']);
   assert.equal(app.dimmed().length, 2);
-  assert.equal(app.cards()[2].children[0].style['--project-image'], 'url("assets/fall-line.png")');
+  assert.equal(app.cards()[2].children[0].style['--project-image'], 'url("assets/fall-line.webp")');
   assert.ok(app.cards().every(card => card.tag === 'a' && card.href.startsWith('#project/')));
   const annet = app.cards().find(card => card.href === '#project/for-annet');
   assert.ok(annet);
-  assert.equal(annet.children[0].style['--project-image'], 'url("assets/for-annet.jpg")');
+  assert.equal(annet.children[0].style['--project-image'], 'url("assets/for-annet.webp")');
   app.route(annet.href);
   assert.equal(app.get('project-title').textContent, 'For Annet');
   assert.equal(app.get('project-subtitle').textContent, 'Letter to my Sister');
